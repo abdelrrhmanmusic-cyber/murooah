@@ -136,8 +136,7 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#0A1714;border-colo
 .card .prices{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex:none;flex-wrap:wrap;line-height:1.35}
 .card .price-new{font-size:17px;font-weight:800;color:var(--green)}
 html[data-theme="dark"] .card .price-new{color:var(--gold-2)}
-.card .price-old{font-size:13px;color:var(--muted);position:relative;display:inline-block;line-height:1.9}
-.card .price-old::after{content:"";position:absolute;inset-inline:0;top:56%;height:1.5px;background:currentColor;opacity:.8}
+.card .price-old{font-size:13px;color:var(--muted);display:inline-block;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor;opacity:.85}
 .card .acts{display:flex;gap:6px;margin-top:auto;padding-top:9px;flex:none}
 .card .acts .btn{flex:1;padding:9px 6px;font-size:13px;border-radius:11px;white-space:nowrap}
 .card .acts .icon-cart{width:40px;flex:none;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--green) 30%,transparent);display:grid;place-items:center;color:var(--green)}
@@ -441,12 +440,6 @@ html[data-theme="dark"] .sum-row.total b{color:var(--gold-2)}
   </div>
 </div>
 
-<script>
-try{
- localStorage.setItem('murooah_cart', JSON.stringify([{pid:'royal-oud',size:100,qty:2},{pid:'musk-ghazal',size:50,qty:1}]));
- localStorage.setItem('murooah_cust', JSON.stringify({name:'أحمد محمود',phone:'01012345678',addr:'القاهرة، مدينة نصر، شارع 9، عمارة 12',notes:'',gov:'القاهرة',pay:'cod'}));
-}catch(e){}
-</script>
 <script>
 /* ================= config ================= */
 const CONFIG = {
