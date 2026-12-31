@@ -93,7 +93,7 @@ html[data-theme="dark"] .drawer nav a:hover{color:var(--gold-2)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:clamp(340px,52vh,560px);display:grid;place-items:center;overflow:hidden;isolation:isolate}
-.hero img.hero-bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(2.4px) saturate(1.05);transform:scale(1.02);z-index:-2}
+.hero::before{content:"";position:absolute;inset:-28px;background:url("hero.jpg") center/cover no-repeat;filter:blur(2.6px) saturate(1.05);z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,21,.68),rgba(6,26,21,.5) 45%,rgba(6,26,21,.78));z-index:-1}
 .hero-in{text-align:center;color:#fff;padding:24px 18px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .hero-in .mark{width:clamp(96px,17vw,150px);filter:drop-shadow(0 6px 18px rgba(0,0,0,.4))}
@@ -380,7 +380,6 @@ html[data-theme="dark"] .sum-row.total b{color:var(--gold-2)}
 <main>
   <section class="view on" id="view-home">
     <div class="hero">
-      <img class="hero-bg" src="hero.jpg" alt="عطور المروءة">
       <div class="hero-in">
         <img class="mark" src="mark.png" alt="Muroo'ah Perfumes">
         <p class="brandline en">MUROO'AH PERFUMES</p>
