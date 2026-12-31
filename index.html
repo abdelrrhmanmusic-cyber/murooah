@@ -94,11 +94,11 @@ html[data-theme="dark"] .drawer nav a:hover{color:var(--gold-2)}
 /* ---------- hero ---------- */
 .hero{position:relative;height:clamp(340px,52vh,560px);display:grid;place-items:center;overflow:hidden;isolation:isolate}
 .hero img.hero-bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(2.4px) saturate(1.05);transform:scale(1.02);z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,21,.62),rgba(6,26,21,.42) 45%,rgba(6,26,21,.72));z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,21,.68),rgba(6,26,21,.5) 45%,rgba(6,26,21,.78));z-index:-1}
 .hero-in{text-align:center;color:#fff;padding:24px 18px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .hero-in .mark{width:clamp(96px,17vw,150px);filter:drop-shadow(0 6px 18px rgba(0,0,0,.4))}
 .hero-in .brandline{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.4vw,30px);letter-spacing:.3em;color:#F0D79A;font-weight:600;margin:0}
-.hero-in .slogan{margin:0;font-size:clamp(19px,4.6vw,32px);font-weight:800;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.45);max-width:16ch}
+.hero-in .slogan{margin:0;font-size:clamp(24px,5.4vw,34px);font-weight:800;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.45);max-width:22ch}
 .hero-in .sub{margin:-4px 0 2px;font-size:clamp(12px,2.6vw,15px);color:#E6DCC6;font-weight:300}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 26px;font-weight:700;font-size:15px;line-height:1.2}
 .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#20180A;box-shadow:0 10px 24px rgba(192,152,47,.28)}
@@ -130,15 +130,16 @@ html[data-theme="dark"] .tab.on{background:var(--gold);color:#0A1714;border-colo
 .card .thumb{position:relative;background:#fff;aspect-ratio:4/5;overflow:hidden;cursor:pointer}
 .card .thumb img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease}
 .card:hover .thumb img{transform:scale(1.04)}
-.card .body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1 0 auto}
 .card .name{margin:0;font-size:15px;font-weight:700;line-height:1.35;cursor:pointer}
 .card .cat{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
-.card .prices{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.card .prices{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex:none;flex-wrap:wrap;line-height:1.35}
 .card .price-new{font-size:17px;font-weight:800;color:var(--green)}
 html[data-theme="dark"] .card .price-new{color:var(--gold-2)}
-.card .price-old{font-size:13px;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
-.card .acts{display:flex;gap:6px;margin-top:8px}
-.card .acts .btn{flex:1;padding:9px 6px;font-size:13px;border-radius:11px}
+.card .price-old{font-size:13px;color:var(--muted);position:relative;display:inline-block;line-height:1.9}
+.card .price-old::after{content:"";position:absolute;inset-inline:0;top:56%;height:1.5px;background:currentColor;opacity:.8}
+.card .acts{display:flex;gap:6px;margin-top:auto;padding-top:9px;flex:none}
+.card .acts .btn{flex:1;padding:9px 6px;font-size:13px;border-radius:11px;white-space:nowrap}
 .card .acts .icon-cart{width:40px;flex:none;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--green) 30%,transparent);display:grid;place-items:center;color:var(--green)}
 html[data-theme="dark"] .card .acts .icon-cart{color:var(--gold-2);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
 .card .acts .icon-cart svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -294,8 +295,10 @@ html[data-theme="dark"] .sum-row.total b{color:var(--gold-2)}
   .card .name{font-size:13.5px}
   .card .price-new{font-size:15.5px}
   .card .price-old{font-size:12px}
-  .card .acts .btn{padding:8px 4px;font-size:12px}
-  .card .acts .icon-cart{width:34px}
+  .card .acts .btn{padding:8px 3px;font-size:12px}
+  .card .acts .icon-cart{width:32px}
+  .card .acts{gap:4px}
+  .card .price-old{font-size:11px}
   .hero{height:52vh;min-height:330px}
   .brand .word{font-size:16px}
   .brand img{height:26px}
@@ -304,9 +307,11 @@ html[data-theme="dark"] .sum-row.total b{color:var(--gold-2)}
   .notes{grid-template-columns:1fr}
   .pd-acts{flex-direction:column}
   .foot-grid{grid-template-columns:1fr;gap:18px}
-  .ci{grid-template-columns:auto 1fr auto;row-gap:8px}
-  .ci .del{grid-column:3;grid-row:1}
-  .qty{grid-column:3;grid-row:2}
+  .ci{grid-template-columns:48px 1fr auto auto;gap:8px}
+  .ci img{width:48px;height:58px}
+  .qty button{width:26px}
+  .qty span{min-width:22px}
+  .pd-media img{max-height:52vh}
 }
 </style>
 </head>
@@ -442,6 +447,12 @@ html[data-theme="dark"] .sum-row.total b{color:var(--gold-2)}
   </div>
 </div>
 
+<script>
+try{
+ localStorage.setItem('murooah_cart', JSON.stringify([{pid:'royal-oud',size:100,qty:2},{pid:'musk-ghazal',size:50,qty:1}]));
+ localStorage.setItem('murooah_cust', JSON.stringify({name:'أحمد محمود',phone:'01012345678',addr:'القاهرة، مدينة نصر، شارع 9، عمارة 12',notes:'',gov:'القاهرة',pay:'cod'}));
+}catch(e){}
+</script>
 <script>
 /* ================= config ================= */
 const CONFIG = {
@@ -605,11 +616,8 @@ function cardHTML(p){
       '<h3 class="name" data-open="'+p.id+'">'+p.name+'</h3>'+
       '<div class="prices"><span class="price-new">'+money(pr.p)+'</span><span class="price-old">'+money(pr.old)+'</span></div>'+
       '<div class="acts">'+
-        '<button class="btn btn-ghost btn-sm" data-buy="'+p.id+'">شراء الآن</button>'+
-        '<button class="btn btn-green btn-sm" data-add="'+p.id+'">أضف للسلة</button>'+
-        '<button class="icon-cart" data-add="'+p.id+'" aria-label="أضف للسلة">'+
-          '<svg viewBox="0 0 24 24"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>'+
-        '</button>'+
+        '<button class="btn btn-ghost btn-sm" data-add="'+p.id+'">أضف للسلة</button>'+
+        '<button class="btn btn-green btn-sm" data-buy="'+p.id+'">شراء الآن</button>'+
       '</div>'+
     '</div></article>';
 }
